@@ -1,6 +1,12 @@
 # Kredensial database lokal (jangan di-commit)
 koneksi.php
 
+# Log aktivitas berisi data akun pengguna (dibuat otomatis saat aplikasi dipakai)
+log_aktivitas.txt
+
+# Laporan tugas lokal dapat memuat kredensial / data pribadi
+Laporan_Mini_Project_Manajemen_Pengguna.pdf
+
 # File sistem / editor
 .DS_Store
 Thumbs.db
