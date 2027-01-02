@@ -1,12 +1,19 @@
 <?php
 session_start();
+include_once "lib/fungsi.php";
 require_once "koneksi.php";
+require_once "model/user.php";
 
-// Proteksi halaman dashboard
-if (!isset($_SESSION["user_id"])) {
-    header("Location: login.php");
-    exit;
-}
+// Proteksi halaman dashboard menggunakan function dari lib/fungsi.php
+wajib_login();
+
+// Buat object User dari data session
+$pengguna = new User();
+$pengguna->set_user([
+    "iduser" => $_SESSION["user_id"],
+    "nama" => $_SESSION["nama"],
+    "email" => $_SESSION["email"],
+]);
 
 // Pencarian pengguna
 $cari = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";
@@ -34,8 +41,8 @@ if ($cari !== "") {
 mysqli_stmt_execute($query);
 $result = mysqli_stmt_get_result($query);
 
-// Huruf awal nama untuk avatar
-preg_match('/./u', $_SESSION["nama"], $huruf);
+// Huruf awal nama untuk avatar (diambil dari object User)
+preg_match('/./u', $pengguna->get_nama(), $huruf);
 ?>
 
 <!DOCTYPE html>
@@ -52,6 +59,7 @@ preg_match('/./u', $_SESSION["nama"], $huruf);
         <nav>
             <a href="dashboard.php" class="active">Dashboard</a>
             <a href="#daftar">Pengguna</a>
+            <a href="log.php">Log Aktivitas</a>
         </nav>
         <a href="logout.php" class="logout">Logout</a>
     </aside>
@@ -59,14 +67,14 @@ preg_match('/./u', $_SESSION["nama"], $huruf);
     <main class="content">
         <header class="topbar">
             <div>
-                <h1>Hello, <?= htmlspecialchars($_SESSION["nama"]); ?>.</h1>
+                <h1>Selamat datang, <?= htmlspecialchars($pengguna->get_nama()); ?></h1>
                 <p>Senang melihatmu kembali.</p>
             </div>
             <div class="account">
                 <span class="avatar" aria-hidden="true"><?= htmlspecialchars(strtoupper($huruf[0] ?? "?")); ?></span>
                 <div>
-                    <strong><?= htmlspecialchars($_SESSION["nama"]); ?></strong>
-                    <span><?= htmlspecialchars($_SESSION["email"]); ?></span>
+                    <strong><?= htmlspecialchars($pengguna->get_nama()); ?></strong>
+                    <span><?= htmlspecialchars($pengguna->get_user()["email"]); ?></span>
                 </div>
             </div>
         </header>

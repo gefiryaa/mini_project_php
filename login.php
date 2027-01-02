@@ -1,11 +1,14 @@
 <?php
 session_start();
+include_once "lib/fungsi.php";
 
 // Jika sudah login, langsung ke dashboard
 if (isset($_SESSION["user_id"])) {
     header("Location: dashboard.php");
     exit;
 }
+
+$flash = tampilkan_flash();
 ?>
 
 <!DOCTYPE html>
@@ -20,6 +23,14 @@ if (isset($_SESSION["user_id"])) {
     <main class="auth-card">
         <h1>Selamat datang</h1>
         <p class="subtitle">Masuk untuk melihat daftar pengguna.</p>
+
+        <?php if ($flash !== null): ?>
+            <?php foreach ($flash as $item): ?>
+                <div class="flash flash-<?= htmlspecialchars($item["tipe"]); ?>" role="alert">
+                    <?= htmlspecialchars($item["pesan"]); ?>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
 
         <form action="login_proses.php" method="POST">
             <label for="email">Email</label>
