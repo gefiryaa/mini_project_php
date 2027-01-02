@@ -1,6 +1,6 @@
 # Mini Project PHP
 
-Aplikasi login & registrasi pengguna dengan PHP + MySQL (mysqli), dilengkapi dashboard daftar pengguna dan pencarian nama.
+Aplikasi login & registrasi pengguna dengan PHP + MySQL (mysqli), dilengkapi dashboard daftar pengguna, pencarian nama, flash message, log aktivitas, class `User`, dan pengujian strict typing (Mini Project Modul 3).
 
 ## Struktur File
 
@@ -8,10 +8,15 @@ Aplikasi login & registrasi pengguna dengan PHP + MySQL (mysqli), dilengkapi das
 | --- | --- |
 | `koneksi.example.php` | Template koneksi database (salin ke `koneksi.php`) |
 | `test_koneksi.php` | Cek koneksi database |
-| `registrasi.php` / `proses_registrasi.php` | Form & proses pendaftaran akun |
+| `lib/fungsi.php` | `set_flash()`, `tampilkan_flash()`, `catat_log()`, `wajib_login()` (strict typing) |
+| `model/user.php` | Class `User` dengan property private dan method `set_user()`, `get_nama()`, `get_user()` |
+| `registrasi.php` / `proses_registrasi.php` | Form & proses pendaftaran akun (validasi array `$errors`, tampil semua error sekaligus) |
 | `login.php` / `login_proses.php` | Form & proses login |
-| `dashboard.php` | Halaman daftar pengguna + pencarian (butuh login) |
-| `logout.php` | Menghapus session dan kembali ke login |
+| `dashboard.php` | Halaman sapaan lewat `User::get_nama()`, daftar pengguna + pencarian (butuh login) |
+| `log.php` | Tabel riwayat & rekap aktivitas dari `log_aktivitas.txt` (butuh login) |
+| `log_aktivitas.txt` | File teks catatan aktivitas (format: `[waktu] \| aksi \| keterangan`) |
+| `uji_tipe.php` | Demo penangkapan `TypeError` akibat `declare(strict_types=1)` |
+| `logout.php` | Pencatatan log, penghapusan session, dan kembali ke login |
 | `style.css` | Styling seluruh halaman |
 
 > `koneksi.php` sengaja tidak ikut di-commit agar password database tidak terekspos di GitHub.
@@ -42,3 +47,10 @@ php -S localhost:8000
 
 4. Buka `http://localhost:8000/registrasi.php`, daftar akun, lalu login.
 5. (Opsional) Buka `test_koneksi.php` untuk memastikan koneksi database berhasil.
+6. Setelah login, buka `log.php` untuk melihat riwayat dan rekap aktivitas, atau `uji_tipe.php` untuk menguji strict typing.
+
+## Catatan Modul 3
+
+- Form registrasi memakai `novalidate` agar seluruh validasi sisi server (array `$errors`) tampil sekaligus sebagai daftar.
+- Flash message disimpan di session dan otomatis hilang setelah dibaca sekali oleh `tampilkan_flash()`.
+- `log_aktivitas.txt` tidak pernah menyimpan password asli. File ini **tidak di-commit** karena berisi riwayat aktivitas/akun lokal dan akan dibuat otomatis oleh `catat_log()` saat aplikasi dipakai.
